@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Weather Activity Advisor — Premium AI SaaS</title>
+<meta name="description" content="AI-powered weather activity advisor with multi-agent intelligence pipeline for premium outdoor planning."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06070d;--bg2:#0a0b14;--bg3:#0f1020;
+  --card:rgba(18,22,42,0.65);--card2:rgba(12,14,28,0.8);
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --indigo:#6366f1;--purple:#a855f7;--cyan:#06b6d4;
+  --green:#10b981;--amber:#f59e0b;--red:#ef4444;--pink:#ec4899;
+  --text:#e2e8f0;--muted:#64748b;--subtle:#94a3b8;
+  --grad:linear-gradient(135deg,#6366f1 0%,#a855f7 100%);
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.35);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,0.6)}
+
+/* ═══ MESH BACKGROUND ═══ */
+#mesh{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 10% 15%,rgba(99,102,241,0.12) 0%,transparent 45%),
+             radial-gradient(ellipse at 90% 80%,rgba(6,182,212,0.1) 0%,transparent 45%),
+             radial-gradient(ellipse at 55% 50%,rgba(168,85,247,0.06) 0%,transparent 55%)}
+
+/* ═══ PARTICLES ═══ */
+#particles-canvas{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.4}
+
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none;position:relative;z-index:1;min-height:100vh}
+.page.active{display:flex}
+
+/* ═══ AUTH PAGES ═══ */
+#page-login,#page-register,#page-forgot{align-items:center;justify-content:center;padding:2rem}
+.auth-card{display:flex;max-width:980px;width:100%;border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.7);border:1px solid var(--border2)}
+.auth-left{flex:1.1;background:linear-gradient(145deg,#1a1060 0%,#0c0820 50%,#020408 100%);
+  padding:3.5rem;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  position:relative;overflow:hidden;border-right:1px solid var(--border)}
+.auth-left::before{content:'';position:absolute;top:-30%;left:-30%;width:300px;height:300px;
+  background:rgba(99,102,241,0.15);filter:blur(80px);border-radius:50%}
+.auth-left::after{content:'';position:absolute;bottom:-20%;right:-20%;width:260px;height:260px;
+  background:rgba(168,85,247,0.12);filter:blur(80px);border-radius:50%}
+.auth-right{flex:0.9;background:rgba(14,16,32,0.95);backdrop-filter:blur(20px);padding:3.5rem 3rem;
+  display:flex;flex-direction:column;justify-content:center}
+.brand-title{font-size:1.8rem;font-weight:800;text-align:center;margin-bottom:0.5rem;
+  background:linear-gradient(90deg,#818cf8,#38bdf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-sub{color:var(--muted);font-size:0.88rem;text-align:center;line-height:1.55;max-width:300px;margin-top:0.5rem}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.15);
+  border:1px solid rgba(99,102,241,0.35);border-radius:99px;padding:4px 12px;
+  font-size:0.72rem;font-weight:600;color:#a5b4fc;margin:4px}
+.form-label{font-size:0.8rem;font-weight:600;color:var(--subtle);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;display:block}
+.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border2);
+  border-radius:10px;padding:0.7rem 1rem;color:var(--text);font-family:'Outfit',sans-serif;
+  font-size:0.92rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.form-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,0.15)}
+.form-group{margin-bottom:1.2rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:.75rem 1.5rem;
+  border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 18px rgba(99,102,241,0.35)}
+.btn-primary:hover{box-shadow:0 6px 24px rgba(99,102,241,0.55);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--subtle);border:1px solid var(--border2)}
+.btn-ghost:hover{background:rgba(255,255,255,0.04);color:var(--text)}
+.auth-switch{text-align:center;margin-top:1.25rem;font-size:.88rem;color:var(--muted)}
+.auth-switch a{color:var(--indigo);font-weight:600;cursor:pointer;text-decoration:none}
+.auth-switch a:hover{color:#818cf8}
+.strength-bar-wrap{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:6px;overflow:hidden}
+.strength-bar{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0%}
+
+/* ═══ APP LAYOUT ═══ */
+#page-app{flex-direction:row}
+.sidebar{width:260px;min-width:260px;height:100vh;position:sticky;top:0;
+  background:rgba(8,10,20,0.95);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:1.25rem 0.75rem;z-index:100;overflow-y:auto}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:.75rem .75rem 1.25rem;
+  border-bottom:1px solid var(--border);margin-bottom:1rem}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.logo-text{font-weight:800;font-size:.88rem;line-height:1.2}
+.logo-text span{display:block;background:linear-gradient(90deg,#818cf8,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-text small{color:var(--muted);font-size:.68rem;font-weight:500;-webkit-text-fill-color:var(--muted)}
+.nav-section{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;padding:.5rem .75rem;margin-top:.5rem}
+.nav-item{display:flex;align-items:center;gap:10px;padding:.65rem .85rem;border-radius:10px;
+  cursor:pointer;color:var(--subtle);font-size:.88rem;font-weight:500;transition:all .2s;margin-bottom:2px;position:relative}
+.nav-item:hover{background:rgba(99,102,241,0.1);color:var(--text)}
+.nav-item.active{background:rgba(99,102,241,0.15);color:#fff;border-left:3px solid var(--indigo)}
+.nav-item.active .nav-icon{color:var(--indigo)}
+.nav-icon{font-size:1.05rem;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;padding-top:1rem;border-top:1px solid var(--border)}
+
+/* Sidebar widgets */
+.sidebar-quote{background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.12);
+  border-radius:12px;padding:1rem;margin-bottom:.75rem}
+.sidebar-quote p{font-size:.75rem;color:var(--subtle);line-height:1.45;font-style:italic}
+.sidebar-quote cite{display:block;margin-top:.4rem;font-size:.7rem;color:var(--muted);text-align:right}
+
+/* ═══ MAIN CONTENT ═══ */
+.main-content{flex:1;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2rem;background:rgba(8,10,20,0.8);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:99}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-greeting{font-size:1rem;font-weight:600}
+.topbar-date{font-size:.8rem;color:var(--muted)}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.topbar-badge{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--subtle)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;
+  border:2px solid rgba(255,255,255,0.15);cursor:pointer}
+.notif-btn{position:relative;cursor:pointer;color:var(--subtle);padding:4px;transition:color .2s}
+.notif-btn:hover{color:var(--text)}
+.notif-dot{position:absolute;top:0;right:0;width:7px;height:7px;background:var(--red);border-radius:50%}
+.kbd{background:rgba(255,255,255,0.07);border:1px solid var(--border2);border-radius:5px;
+  padding:2px 7px;font-size:.7rem;color:var(--muted);font-family:monospace;cursor:pointer}
+
+/* ═══ DASHBOARD SECTIONS ═══ */
+.content-area{padding:2rem;flex:1}
+.section-header{margin-bottom:1.5rem}
+.section-title{font-size:1.6rem;font-weight:800}
+.section-sub{color:var(--muted);font-size:.88rem;margin-top:3px}
+
+/* ═══ GLASS CARD ═══ */
+.glass{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);
+  border-radius:18px;padding:1.5rem;transition:border-color .3s,box-shadow .3s,transform .3s}
+.glass:hover{border-color:rgba(99,102,241,0.2);box-shadow:0 15px 40px -10px rgba(0,0,0,0.4)}
+.glass.no-hover:hover{transform:none;border-color:var(--border);box-shadow:none}
+
+/* ═══ SEARCH HERO ═══ */
+.search-hero{background:linear-gradient(135deg,rgba(99,102,241,0.08) 0%,rgba(168,85,247,0.06) 100%);
+  border:1px solid rgba(99,102,241,0.2);border-radius:20px;padding:2rem;margin-bottom:2rem}
+.search-bar-wrap{display:flex;gap:12px;align-items:center}
+.search-input-wrap{flex:1;position:relative}
+.search-input-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border2);
+  border-radius:12px;padding:.8rem 1rem .8rem 2.8rem;color:var(--text);font-family:'Outfit',sans-serif;
+  font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.search-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,0.12)}
+.unit-select{background:rgba(255,255,255,0.05);border:1px solid var(--border2);border-radius:10px;
+  padding:.8rem 1rem;color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;cursor:pointer}
+.unit-select option{background:#0f1020}
+.search-btn{display:flex;align-items:center;gap:8px;padding:.8rem 1.75rem;background:var(--grad);
+  color:#fff;border:none;border-radius:12px;font-family:'Outfit',sans-serif;font-size:.92rem;
+  font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(99,102,241,0.35);transition:all .25s}
+.search-btn:hover{box-shadow:0 6px 24px rgba(99,102,241,0.55);transform:translateY(-1px)}
+
+/* ═══ AGENT PIPELINE ═══ */
+.pipeline-wrap{background:rgba(14,16,32,0.7);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:2rem;display:none}
+.pipeline-title{font-size:.8rem;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:1px;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.pipeline-steps{display:flex;align-items:flex-start;gap:0;position:relative}
+.pipeline-line{position:absolute;top:28px;left:calc(12.5%);right:calc(12.5%);height:2px;background:rgba(255,255,255,0.06);z-index:0}
+.pipeline-line-progress{position:absolute;top:28px;left:calc(12.5%);height:2px;background:linear-gradient(90deg,var(--indigo),var(--purple));z-index:1;width:0%;transition:width 1.5s ease}
+.pipeline-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:.6rem;position:relative;z-index:2}
+.step-circle{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;transition:all .5s;position:relative}
+.step-circle.active{border-color:var(--indigo);background:rgba(99,102,241,0.2);
+  box-shadow:0 0 20px rgba(99,102,241,0.4);animation:step-pulse 1.5s infinite}
+.step-circle.done{border-color:var(--green);background:rgba(16,185,129,0.2);box-shadow:0 0 15px rgba(16,185,129,0.25)}
+@keyframes step-pulse{0%,100%{box-shadow:0 0 15px rgba(99,102,241,0.3)}50%{box-shadow:0 0 30px rgba(99,102,241,0.6)}}
+.step-label{font-size:.75rem;font-weight:600;text-align:center;color:var(--subtle);max-width:110px}
+.step-label.active{color:var(--text)}
+.step-label.done{color:var(--green)}
+.step-sub{font-size:.65rem;color:var(--muted);text-align:center;max-width:110px}
+
+/* ═══ WEATHER CARDS ═══ */
+.weather-main{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.weather-hero-card{position:relative;overflow:hidden;padding:2rem}
+.weather-hero-card.sunny{background:linear-gradient(135deg,rgba(245,158,11,0.18) 0%,rgba(217,119,6,0.06) 100%);border-color:rgba(245,158,11,0.3)}
+.weather-hero-card.rainy{background:linear-gradient(135deg,rgba(14,165,233,0.18) 0%,rgba(2,132,199,0.06) 100%);border-color:rgba(14,165,233,0.3)}
+.weather-hero-card.stormy{background:linear-gradient(135deg,rgba(139,92,246,0.18) 0%,rgba(109,40,217,0.06) 100%);border-color:rgba(139,92,246,0.3)}
+.weather-hero-card.cloudy{background:linear-gradient(135deg,rgba(100,116,139,0.18) 0%,rgba(71,85,105,0.06) 100%);border-color:rgba(100,116,139,0.3)}
+.weather-hero-card.snowy{background:linear-gradient(135deg,rgba(248,250,252,0.12) 0%,rgba(203,213,225,0.04) 100%);border-color:rgba(248,250,252,0.2)}
+.weather-hero-card.windy{background:linear-gradient(135deg,rgba(20,184,166,0.18) 0%,rgba(13,148,136,0.06) 100%);border-color:rgba(20,184,166,0.3)}
+.cond-badge{display:inline-block;background:rgba(255,255,255,0.1);border-radius:99px;padding:3px 12px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:.75rem}
+.city-name{font-size:1.7rem;font-weight:800;margin-bottom:.25rem}
+.temp-display{font-size:4rem;font-weight:900;line-height:1;margin:.5rem 0}
+.temp-feels{color:rgba(255,255,255,0.6);font-size:.9rem}
+.weather-desc{font-size:.95rem;color:rgba(255,255,255,0.8);margin-top:.5rem;font-weight:500}
+.weather-icon-wrap{position:absolute;right:1.5rem;top:50%;transform:translateY(-50%)}
+
+/* Weather SVG animation */
+.float-anim{animation:float-svg 4s ease-in-out infinite}
+@keyframes float-svg{0%,100%{transform:translateY(0) translateX(-50%) rotate(0deg)}
+  33%{transform:translateY(-8px) translateX(-50%)}67%{transform:translateY(4px) translateX(-50%)}}
+
+/* ═══ METRICS GRID ═══ */
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.metric-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;transition:all .25s}
+.metric-card:hover{border-color:rgba(99,102,241,0.2);transform:translateY(-2px)}
+.metric-label{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.4rem}
+.metric-value{font-size:1.3rem;font-weight:800;color:var(--text)}
+.metric-unit{font-size:.75rem;color:var(--subtle);font-weight:500}
+.metric-icon{font-size:1.25rem;margin-bottom:.3rem}
+
+/* ═══ GAUGES ═══ */
+.gauges-row{display:flex;gap:1rem;margin-bottom:1.5rem}
+.gauge-card{flex:1;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;display:flex;flex-direction:column;align-items:center}
+.gauge-svg{width:90px;height:90px}
+.gauge-label{font-size:.75rem;color:var(--muted);margin-top:.4rem;font-weight:600}
+
+/* ═══ SCORE BARS ═══ */
+.score-bar-wrap{margin-bottom:.9rem}
+.score-bar-header{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.35rem}
+.score-bar-header span:first-child{color:var(--subtle);font-weight:500}
+.score-bar-header span:last-child{font-weight:700}
+.score-bar-track{background:rgba(255,255,255,0.05);height:7px;border-radius:4px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ═══ AI PANEL ═══ */
+.ai-panel{background:rgba(18,14,38,0.65);border:1px solid rgba(168,85,247,0.22);border-radius:18px;padding:1.5rem}
+.ai-tag{background:linear-gradient(90deg,rgba(99,102,241,0.2),rgba(168,85,247,0.2));
+  border:1px solid rgba(168,85,247,0.4);border-radius:99px;padding:3px 12px;
+  font-size:.72rem;font-weight:700;color:#d8b4fe;display:inline-block;margin-bottom:.75rem}
+.ai-summary{font-size:.9rem;line-height:1.6;color:#cbd5e1;margin-bottom:1.25rem}
+.ai-section-title{font-size:.8rem;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:.8px;margin-bottom:.6rem}
+.activity-item{display:flex;gap:10px;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,0.03);font-size:.85rem;color:var(--text)}
+.activity-item:last-child{border-bottom:none}
+.activity-check{color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+.tip-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:10px;padding:.85rem;margin-bottom:.6rem}
+.tip-label{font-size:.72rem;font-weight:700;margin-bottom:.3rem}
+.tip-text{font-size:.82rem;color:var(--subtle);line-height:1.45}
+
+/* ═══ ALERTS ═══ */
+.alert-card{border-radius:12px;padding:1rem;margin-bottom:.75rem;display:flex;align-items:flex-start;gap:10px;border-left:4px solid}
+.alert-green{background:rgba(16,185,129,0.08);border-color:var(--green);color:#a7f3d0}
+.alert-yellow{background:rgba(245,158,11,0.08);border-color:var(--amber);color:#fde68a}
+.alert-orange{background:rgba(249,115,22,0.08);border-color:#f97316;color:#fed7aa}
+.alert-red{background:rgba(239,68,68,0.08);border-color:var(--red);color:#fca5a5}
+.alert-title{font-weight:700;font-size:.85rem;margin-bottom:2px}
+.alert-msg{font-size:.78rem;opacity:.85;line-height:1.4}
+
+/* ═══ CHARTS ═══ */
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem;margin-bottom:1.5rem}
+.chart-title{font-size:.85rem;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:.8px;margin-bottom:1rem}
+
+/* ═══ HISTORY PAGE ═══ */
+.history-item{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1rem;display:grid;grid-template-columns:.2fr .18fr 1fr .18fr;gap:1rem;align-items:center;transition:border-color .2s}
+.history-item:hover{border-color:rgba(99,102,241,0.2)}
+.history-city{font-weight:700;font-size:.95rem}
+.history-time{font-size:.72rem;color:var(--muted);margin-top:2px}
+.history-temp{font-size:1.1rem;font-weight:700}
+.history-cond{font-size:.78rem;color:var(--subtle);margin-top:2px}
+.history-summary{font-size:.82rem;color:var(--subtle);line-height:1.4}
+.btn-sm{padding:.4rem .9rem;border-radius:8px;font-size:.78rem;font-weight:600;border:none;cursor:pointer;transition:all .2s}
+.btn-sm-primary{background:rgba(99,102,241,0.2);color:#a5b4fc;border:1px solid rgba(99,102,241,0.35)}
+.btn-sm-primary:hover{background:rgba(99,102,241,0.35);color:#fff}
+.btn-sm-danger{background:rgba(239,68,68,0.1);color:#fca5a5;border:1px solid rgba(239,68,68,0.25)}
+.btn-sm-danger:hover{background:rgba(239,68,68,0.25);color:#fff}
+
+/* ═══ SAVED CITIES ═══ */
+.cities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.city-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:all .25s;position:relative;overflow:hidden}
+.city-card:hover{border-color:rgba(99,102,241,0.25);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.city-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,0.05),transparent);opacity:0;transition:opacity .3s}
+.city-card:hover::before{opacity:1}
+.city-label{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem}
+.city-name-lg{font-size:1.3rem;font-weight:800;margin-bottom:.25rem}
+.city-meta{font-size:.78rem;color:var(--subtle)}
+.city-temp{font-size:2rem;font-weight:900;margin:.6rem 0}
+.city-actions{display:flex;gap:.5rem;margin-top:.75rem}
+
+/* ═══ PROFILE ═══ */
+.profile-grid{display:grid;grid-template-columns:.38fr .62fr;gap:1.5rem}
+.avatar-large{width:80px;height:80px;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:2rem;
+  border:3px solid rgba(255,255,255,0.15);margin:0 auto 1rem}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.stat-row:last-child{border-bottom:none}
+.stat-val{font-weight:700;color:var(--indigo)}
+
+/* ═══ FLOATING CHAT ═══ */
+#chat-fab{position:fixed;bottom:28px;right:28px;width:58px;height:58px;border-radius:50%;
+  background:var(--grad);border:none;cursor:pointer;z-index:1000;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 25px rgba(99,102,241,0.5);transition:all .3s cubic-bezier(.175,.885,.32,1.275);color:#fff}
+#chat-fab:hover{transform:scale(1.12) rotate(8deg);box-shadow:0 12px 35px rgba(99,102,241,0.7)}
+#chat-panel{position:fixed;bottom:100px;right:28px;width:360px;
+  background:rgba(10,12,22,0.97);backdrop-filter:blur(20px);
+  border:1px solid rgba(99,102,241,0.25);border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);z-index:999;display:none;flex-direction:column;overflow:hidden;max-height:500px}
+.chat-header{background:linear-gradient(135deg,#1a1060,#030712);padding:1rem 1.25rem;
+  display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.chat-name{font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.chat-status{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.chat-close{background:transparent;border:none;color:var(--subtle);cursor:pointer;font-size:1.1rem}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;min-height:200px}
+.chat-msg{padding:.7rem .85rem;border-radius:12px;font-size:.82rem;line-height:1.45;max-width:88%}
+.chat-msg.bot{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);align-self:flex-start;color:var(--subtle)}
+.chat-msg.user{background:linear-gradient(135deg,rgba(99,102,241,0.25),rgba(168,85,247,0.25));
+  border:1px solid rgba(99,102,241,0.35);align-self:flex-end;color:#fff}
+.chat-input-row{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--border);background:rgba(0,0,0,0.2)}
+.chat-input{flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:8px;
+  padding:.5rem .75rem;color:var(--text);font-family:'Outfit',sans-serif;font-size:.82rem;outline:none}
+.chat-send{background:var(--grad);border:none;border-radius:8px;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;flex-shrink:0;font-size:1rem}
+
+/* ═══ COMMAND PALETTE ═══ */
+#cmd-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);
+  z-index:2000;display:none;justify-content:center;align-items:flex-start;padding-top:15vh}
+#cmd-box{background:#0d0f1e;border:1px solid rgba(99,102,241,0.3);border-radius:16px;width:600px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.8),0 0 0 1px rgba(99,102,241,0.15);overflow:hidden}
+#cmd-input{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.06);
+  padding:1.1rem 1.25rem;color:var(--text);font-family:'Outfit',sans-serif;font-size:1rem;outline:none}
+.cmd-list{max-height:280px;overflow-y:auto;padding:.5rem}
+.cmd-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 1rem;
+  border-radius:8px;cursor:pointer;color:var(--subtle);font-size:.87rem;transition:all .15s}
+.cmd-row:hover,.cmd-row.highlighted{background:rgba(99,102,241,0.12);color:var(--text)}
+.cmd-kbds{display:flex;gap:4px}
+.kbd2{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:4px;padding:1px 6px;font-size:.68rem;font-family:monospace}
+.cmd-footer{background:rgba(0,0,0,0.3);padding:.5rem 1.25rem;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+
+/* ═══ NOTIFICATION ═══ */
+#notif-center{position:fixed;top:70px;right:20px;width:340px;background:rgba(10,12,22,0.97);
+  backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:16px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);z-index:998;display:none;overflow:hidden;max-height:420px}
+.notif-header{padding:.9rem 1.25rem;border-bottom:1px solid var(--border);font-weight:700;font-size:.88rem;display:flex;justify-content:space-between}
+.notif-item{padding:.85rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.03);font-size:.8rem;cursor:pointer;transition:background .15s}
+.notif-item:hover{background:rgba(255,255,255,0.03)}
+.notif-type{font-weight:600;margin-bottom:2px}
+.notif-body{color:var(--muted);line-height:1.35}
+.notif-time{color:var(--muted);font-size:.68rem;margin-top:3px}
+
+/* ═══ TOAST ═══ */
+#toast-container{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.toast{background:rgba(14,16,32,0.96);backdrop-filter:blur(12px);border:1px solid var(--border2);
+  border-radius:10px;padding:.65rem 1.25rem;font-size:.85rem;font-weight:500;color:var(--text);
+  box-shadow:0 8px 25px rgba(0,0,0,0.5);animation:toast-in .3s ease;white-space:nowrap}
+.toast.success{border-color:rgba(16,185,129,0.4);color:#a7f3d0}
+.toast.info{border-color:rgba(99,102,241,0.4);color:#a5b4fc}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ LOADING SKELETON ═══ */
+.skeleton{background:linear-gradient(90deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.09) 50%,rgba(255,255,255,0.04) 100%);
+  background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ═══ SETTINGS ═══ */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--border)}
+.toggle-switch{width:44px;height:24px;background:rgba(255,255,255,0.08);border-radius:99px;position:relative;cursor:pointer;transition:background .25s;flex-shrink:0}
+.toggle-switch.on{background:var(--grad)}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s;box-shadow:0 1px 4px rgba(0,0,0,0.4)}
+.toggle-switch.on::after{left:23px}
+.toggle-info small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+
+/* ═══ MISC ═══ */
+.badge-ai{background:linear-gradient(90deg,rgba(99,102,241,0.15),rgba(168,85,247,0.15));
+  border:1px solid rgba(168,85,247,0.3);border-radius:99px;padding:3px 10px;
+  font-size:.72rem;font-weight:700;color:#d8b4fe}
+.confidence-bar{height:10px;border-radius:5px;background:rgba(255,255,255,0.06);overflow:hidden;margin-top:.4rem}
+.confidence-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--indigo),var(--purple));transition:width 1s .5s}
+hr.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:.7rem;font-weight:600;margin-right:4px}
+.tag-green{background:rgba(16,185,129,0.15);color:#6ee7b7}
+.tag-amber{background:rgba(245,158,11,0.15);color:#fcd34d}
+.tag-red{background:rgba(239,68,68,0.15);color:#fca5a5}
+.tag-blue{background:rgba(6,182,212,0.15);color:#67e8f9}
+
+/* ═══ iPHONE WEATHER CARDS ═══ */
+.iph-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:1rem 1.15rem;overflow:hidden}
+.iph-section-label{font-size:.68rem;font-weight:700;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1.3px;margin-bottom:.85rem;display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:.65rem}
+
+/* Hourly row */
+.iph-scroll{display:flex;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;gap:2px}
+.iph-scroll::-webkit-scrollbar{display:none}
+.iph-hour{display:flex;flex-direction:column;align-items:center;gap:.28rem;padding:.5rem .7rem;border-radius:14px;flex-shrink:0;min-width:60px;transition:background .2s}
+.iph-hour:hover{background:rgba(255,255,255,0.07)}
+.iph-hour-now{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.22)}
+.iph-hour-time{font-size:.7rem;font-weight:600;color:rgba(255,255,255,0.55)}
+.iph-hour-now .iph-hour-time{color:#fff;font-weight:800}
+.iph-hour-icon{font-size:1.6rem;line-height:1}
+.iph-hour-temp{font-size:.92rem;font-weight:700;color:#fff}
+
+/* 7-Day rows */
+.iph-day-row{display:grid;grid-template-columns:52px 48px 30px 1fr 30px;align-items:center;gap:.5rem;padding:.6rem 0}
+.iph-day-border{border-bottom:1px solid rgba(255,255,255,0.07)}
+.iph-day-name{font-size:.9rem;font-weight:600;color:#fff}
+.iph-day-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:1px}
+.iph-day-icon{font-size:1.25rem;line-height:1}
+.iph-day-precip{font-size:.63rem;font-weight:700;color:#38bdf8}
+.iph-day-min{font-size:.85rem;color:rgba(255,255,255,0.45);text-align:right;font-weight:500}
+.iph-day-max{font-size:.85rem;font-weight:700;color:#fff}
+.iph-day-bar-wrap{height:5px;border-radius:3px;background:rgba(255,255,255,0.1);overflow:hidden;position:relative}
+.iph-day-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#f59e0b,#f97316);position:absolute;top:0}
+
+/* Tip cards */
+.iph-tip-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:.85rem 1rem;transition:background .2s}
+.iph-tip-card:hover{background:rgba(255,255,255,0.07)}
+.iph-tip-header{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem}
+.iph-tip-body{font-size:.8rem;color:rgba(255,255,255,0.6);line-height:1.5}
+</style>
+</head>
+
+<body>
+<div id="mesh"></div>
+<canvas id="particles-canvas"></canvas>
+
+<!-- ════════════════════════════════════ LOGIN ════════════════════════════════════ -->
+<div id="page-login" class="page active">
+  <div class="auth-card">
+    <div class="auth-left">
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center">
+        <div style="margin-bottom:1.75rem;animation:float-svg 4s ease-in-out infinite">
+          <svg width="140" height="140" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="38" r="22" fill="url(#sg1)"/>
+            <path d="M20 72 C20 55,36 50,44 55 C50 46,68 46,73 58 C82 58,85 72,76 74 L20 74 Z" fill="url(#sg2)" opacity=".95"/>
+            <defs>
+              <linearGradient id="sg1" x1="28" y1="16" x2="72" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/>
+              </linearGradient>
+              <linearGradient id="sg2" x1="20" y1="50" x2="85" y2="74" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/><stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-title">Weather Activity Advisor</div>
+        <p class="brand-sub">Next-gen AI planning core aligning meteorological indices with daily activity schedules.</p>
+        <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+          <span class="auth-badge">🔐 JWT Secured</span>
+          <span class="auth-badge">🤖 Llama 3.1</span>
+          <span class="auth-badge">⚡ Multi-Agent</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:.3rem">Welcome Back</h2>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:2rem">Sign in to access your AI dashboard.</p>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input id="login-user" class="form-input" type="text" placeholder="e.g. eswar" value="eswar"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="login-pass" class="form-input" type="password" placeholder="••••••••" value="demo1234"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;font-size:.82rem">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--subtle)">
+          <input type="checkbox" checked style="accent-color:var(--indigo)"/> Remember me
+        </label>
+        <a onclick="showPage('page-forgot')" style="color:var(--indigo);cursor:pointer;font-weight:600">Forgot password?</a>
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        Sign In to Dashboard
+      </button>
+      <div class="auth-switch">Don't have an account? <a onclick="showPage('page-register')">Register here</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ REGISTER ════════════════════════════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-card">
+    <div class="auth-left">
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center">
+        <div style="font-size:4rem;margin-bottom:1.25rem;animation:float-svg 3s ease-in-out infinite">🌤️</div>
+        <div class="brand-title">Create Your Account</div>
+        <p class="brand-sub">Join thousands of users who plan smarter with AI-powered weather insights.</p>
+        <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:.6rem;width:100%;max-width:280px">
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--subtle)"><span style="color:var(--green)">✓</span> Real-time weather intelligence</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--subtle)"><span style="color:var(--green)">✓</span> Multi-agent AI reasoning</div>
+          <div style="display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--subtle)"><span style="color:var(--green)">✓</span> Personalized activity planner</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:.3rem">Create Account</h2>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.75rem">Fill in your details to get started.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name / Username</label>
+        <input id="reg-user" class="form-input" type="text" placeholder="e.g. Eswar Reddy"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input id="reg-email" class="form-input" type="email" placeholder="eswar@advisor.ai"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="reg-pass" class="form-input" type="password" placeholder="Min 8 characters" oninput="updateStrength(this.value)"/>
+        <div class="strength-bar-wrap"><div class="strength-bar" id="strength-bar"></div></div>
+        <div id="strength-label" style="font-size:.72rem;margin-top:.35rem;color:var(--muted)"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input id="reg-confirm" class="form-input" type="password" placeholder="Repeat password"/>
+      </div>
+      <button class="btn btn-primary" onclick="doRegister()" style="margin-bottom:.75rem">Create Account</button>
+      <button class="btn btn-ghost" onclick="showPage('page-login')">← Back to Sign In</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ FORGOT ════════════════════════════════════ -->
+<div id="page-forgot" class="page">
+  <div class="auth-card" style="max-width:700px">
+    <div class="auth-left" style="flex:1">
+      <div style="position:relative;z-index:1;text-align:center">
+        <div style="font-size:3.5rem;margin-bottom:1rem;animation:float-svg 3s ease-in-out infinite">🔑</div>
+        <div class="brand-title" style="font-size:1.4rem">Reset Password</div>
+        <p class="brand-sub">We'll send recovery instructions to your registered email address.</p>
+      </div>
+    </div>
+    <div class="auth-right">
+      <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:.3rem">Forgot Password?</h2>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:2rem">Enter your email to receive a reset link.</p>
+      <div id="forgot-form">
+        <div class="form-group">
+          <label class="form-label">Registered Email</label>
+          <input id="forgot-email" class="form-input" type="email" placeholder="eswar@advisor.ai"/>
+        </div>
+        <button class="btn btn-primary" onclick="doForgot()" style="margin-bottom:.75rem">Send Reset Instructions</button>
+        <button class="btn btn-ghost" onclick="showPage('page-login')">← Back to Sign In</button>
+      </div>
+      <div id="forgot-success" style="display:none;text-align:center;padding:2rem 0">
+        <div style="font-size:3.5rem;margin-bottom:.75rem;color:var(--green)">✅</div>
+        <h3 style="color:var(--green);margin-bottom:.5rem">Email Sent!</h3>
+        <p style="color:var(--muted);font-size:.88rem">Check your inbox for reset instructions.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ MAIN APP ════════════════════════════════════ -->
+<div id="page-app" class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🌤️</div>
+      <div class="logo-text">
+        <span>Weather Advisor</span>
+        <small>AI Premium v1.2</small>
+      </div>
+    </div>
+
+    <div class="nav-section">Main</div>
+    <div class="nav-item active" id="nav-dashboard" onclick="showSection('dashboard')">
+      <span class="nav-icon">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" id="nav-history" onclick="showSection('history')">
+      <span class="nav-icon">⏳</span> Search History
+    </div>
+    <div class="nav-item" id="nav-saved" onclick="showSection('saved')">
+      <span class="nav-icon">📌</span> Saved Cities
+    </div>
+
+    <div class="nav-section">Account</div>
+    <div class="nav-item" id="nav-profile" onclick="showSection('profile')">
+      <span class="nav-icon">👤</span> Profile
+    </div>
+    <div class="nav-item" id="nav-settings" onclick="showSection('settings')">
+      <span class="nav-icon">⚙️</span> Settings
+    </div>
+
+    <div class="nav-section">Widgets</div>
+    <div class="sidebar-quote">
+      <p id="daily-quote">"There is no such thing as bad weather, only different kinds of good weather."</p>
+      <cite id="daily-author">— John Ruskin</cite>
+    </div>
+    <div class="sidebar-quote" style="border-color:rgba(6,182,212,0.2);background:rgba(6,182,212,0.05)">
+      <div style="font-size:.68rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem">Weather Fact</div>
+      <p id="weather-fact" style="color:var(--subtle)">Lightning is 5× hotter than the surface of the sun.</p>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="nav-item" onclick="doLogout()" style="color:var(--red)">
+        <span class="nav-icon">🚪</span> Logout
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div>
+          <div class="topbar-greeting" id="topbar-greeting">Good Evening, Eswar 👋</div>
+          <div class="topbar-date" id="topbar-date">Loading date...</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge"><div class="live-dot"></div> Live Data</div>
+        <span class="badge-ai">Llama 3.1 Core</span>
+        <kbd class="kbd" onclick="openCmdPalette()" title="Command Palette">⌘K</kbd>
+        <div class="notif-btn" onclick="toggleNotif()">
+          🔔<div class="notif-dot"></div>
+        </div>
+        <div class="avatar" id="user-avatar">E</div>
+      </div>
+    </div>
+
+    <!-- SECTIONS -->
+    <div class="content-area">
+
+      <!-- ── DASHBOARD SECTION ── -->
+      <section id="section-dashboard">
+        <div class="section-header">
+          <div class="section-title">AI Weather Intelligence Dashboard</div>
+          <div class="section-sub">Real-time meteorological analysis powered by multi-agent AI reasoning</div>
+        </div>
+
+        <!-- SEARCH HERO -->
+        <div class="search-hero">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+            <div>
+              <div style="font-size:1.05rem;font-weight:700;margin-bottom:3px">Search Weather Target</div>
+              <div style="font-size:.82rem;color:var(--muted)">Enter any city to trigger the AI reasoning pipeline</div>
+            </div>
+            <span class="badge-ai">Multi-Agent Active</span>
+          </div>
+          <div class="search-bar-wrap">
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="city-input" class="search-input" type="text" placeholder="Search city e.g. London, Miami, Tokyo..."/>
+            </div>
+            <select id="unit-select" class="unit-select">
+              <option value="metric">°C / Metric</option>
+              <option value="imperial">°F / Imperial</option>
+            </select>
+            <button class="search-btn" onclick="runSearch()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Trigger AI Core
+            </button>
+          </div>
+          <!-- Quick City Chips -->
+          <div style="display:flex;gap:.5rem;margin-top:.85rem;flex-wrap:wrap">
+            <span style="font-size:.72rem;color:var(--muted);margin-top:4px">Quick:</span>
+            <span class="tag tag-blue" style="cursor:pointer;padding:3px 10px" onclick="quickSearch('New York')">New York</span>
+            <span class="tag tag-blue" style="cursor:pointer;padding:3px 10px" onclick="quickSearch('London')">London</span>
+            <span class="tag tag-blue" style="cursor:pointer;padding:3px 10px" onclick="quickSearch('Tokyo')">Tokyo</span>
+            <span class="tag tag-blue" style="cursor:pointer;padding:3px 10px" onclick="quickSearch('Mumbai')">Mumbai</span>
+            <span class="tag tag-blue" style="cursor:pointer;padding:3px 10px" onclick="quickSearch('Dubai')">Dubai</span>
+            <span class="tag tag-blue" style="cursor:pointer;padding:3px 10px" onclick="quickSearch('Paris')">Paris</span>
+          </div>
+        </div>
+
+        <!-- PIPELINE (hidden initially) -->
+        <div class="pipeline-wrap" id="pipeline-wrap">
+          <div class="pipeline-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spin 2s linear infinite"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+            Multi-Agent Reasoning Pipeline
+          </div>
+          <div style="position:relative">
+            <div class="pipeline-line"></div>
+            <div class="pipeline-line-progress" id="pipeline-progress"></div>
+            <div class="pipeline-steps">
+              <div class="pipeline-step" id="step-1">
+                <div class="step-circle" id="step-circle-1">⚡</div>
+                <div class="step-label" id="step-label-1">Weather Fetcher</div>
+                <div class="step-sub">OWM Telemetry Pull</div>
+              </div>
+              <div class="pipeline-step" id="step-2">
+                <div class="step-circle" id="step-circle-2">🧠</div>
+                <div class="step-label" id="step-label-2">Intelligence Agent</div>
+                <div class="step-sub">Score Computation</div>
+              </div>
+              <div class="pipeline-step" id="step-3">
+                <div class="step-circle" id="step-circle-3">📋</div>
+                <div class="step-label" id="step-label-3">Activity Planner</div>
+                <div class="step-sub">Synthesis Engine</div>
+              </div>
+              <div class="pipeline-step" id="step-4">
+                <div class="step-circle" id="step-circle-4">✨</div>
+                <div class="step-label" id="step-label-4">Response Generator</div>
+                <div class="step-sub">LLM Synthesis</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <style>@keyframes spin{100%{transform:rotate(360deg)}}</style>
+
+        <!-- WEATHER RESULTS (hidden initially) -->
+        <div id="weather-results" style="display:none">
+          <!-- Hero + AI Panel -->
+          <div class="weather-main">
+            <div class="glass weather-hero-card" id="hero-card">
+              <div class="weather-icon-wrap">
+                <div style="font-size:5rem;animation:float-svg 4s ease-in-out infinite;position:absolute;left:50%;transform:translateX(-50%)">
+                  <span id="weather-emoji">☀️</span>
+                </div>
+              </div>
+              <div class="cond-badge" id="hero-cond">Sunny</div>
+              <div class="city-name" id="hero-city">New York, US</div>
+              <div class="temp-display"><span id="hero-temp">24</span>°<span id="unit-label">C</span></div>
+              <div class="temp-feels">Feels like <span id="hero-feels">26</span>° • <span id="hero-humidity">65</span>% humidity</div>
+              <div class="weather-desc" id="hero-desc">Clear skies with bright sunshine</div>
+              <div style="margin-top:1.25rem;display:flex;gap:.5rem;flex-wrap:wrap">
+                <button class="btn-sm btn-sm-primary" onclick="pinCity()">📌 Pin City</button>
+                <button class="btn-sm btn-sm-primary" onclick="showToast('📊 Sharing feature coming soon!','info')">📤 Share Report</button>
+              </div>
+            </div>
+            <div class="ai-panel">
+              <div class="ai-tag">🤖 AI Executive Synthesis</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
+                <div style="font-weight:700;font-size:1rem">Executive Summary</div>
+                <span id="mood-tag" class="tag tag-green">Energetic & Uplifted</span>
+              </div>
+              <div class="ai-summary" id="ai-summary">Run a search to see AI summary...</div>
+              <div class="ai-section-title">Recommended Activities</div>
+              <div id="activities-list"></div>
+              <hr class="divider">
+              <div style="font-size:.8rem;color:var(--muted);margin-bottom:.35rem">AI Confidence</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem">
+                <span id="confidence-val" style="font-weight:800;font-size:1.2rem;color:var(--indigo)">94%</span>
+                <span id="umbrella-tag" class="tag tag-blue" style="font-size:.75rem">☂ Not Needed</span>
+              </div>
+              <div class="confidence-bar"><div class="confidence-fill" id="confidence-fill" style="width:94%"></div></div>
+            </div>
+          </div>
+
+          <!-- Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon">💨</div>
+              <div class="metric-label">Wind Speed</div>
+              <div class="metric-value"><span id="m-wind">12.5</span> <span class="metric-unit">km/h</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🔆</div>
+              <div class="metric-label">UV Index</div>
+              <div class="metric-value" id="m-uv">5.8</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">👁️</div>
+              <div class="metric-label">Visibility</div>
+              <div class="metric-value"><span id="m-vis">10.0</span> <span class="metric-unit">km</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🌡️</div>
+              <div class="metric-label">Pressure</div>
+              <div class="metric-value"><span id="m-pres">1013</span> <span class="metric-unit">hPa</span></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🌅</div>
+              <div class="metric-label">Sunrise</div>
+              <div class="metric-value" id="m-rise" style="font-size:1rem">06:12 AM</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🌇</div>
+              <div class="metric-label">Sunset</div>
+              <div class="metric-value" id="m-set" style="font-size:1rem">08:45 PM</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🌱</div>
+              <div class="metric-label">Pollen</div>
+              <div class="metric-value" id="m-pollen" style="font-size:1rem">Moderate</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🏭</div>
+              <div class="metric-label">Air Quality</div>
+              <div class="metric-value" id="m-aqi" style="font-size:1rem">Good</div>
+            </div>
+          </div>
+
+          <!-- Forecast + Right Panel -->
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:1.5rem;margin-bottom:1.5rem">
+
+            <!-- LEFT: iPhone-style forecast -->
+            <div>
+              <!-- Hourly -->
+              <div class="iph-card" style="margin-bottom:1.25rem">
+                <div class="iph-section-label">🕐 HOURLY FORECAST</div>
+                <div class="iph-scroll" id="hourly-scroll"></div>
+              </div>
+              <!-- 7-Day -->
+              <div class="iph-card">
+                <div class="iph-section-label">📅 7-DAY FORECAST</div>
+                <div id="daily-list"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Scores + Alerts + Tips -->
+            <div style="display:flex;flex-direction:column;gap:1rem">
+
+              <!-- AI Scores -->
+              <div class="glass">
+                <div class="chart-title" style="margin-bottom:1rem">🎯 AI Suitability Scores</div>
+                <div id="score-bars"></div>
+                <hr class="divider">
+                <div style="font-size:.78rem;color:var(--muted);margin-bottom:.25rem">Risk Level</div>
+                <div id="risk-badge" class="tag tag-green" style="font-size:.82rem;padding:4px 10px">🟢 Low Risk</div>
+              </div>
+
+              <!-- Alerts -->
+              <div class="glass">
+                <div class="chart-title" style="margin-bottom:1rem">⚠️ Active Advisory Alerts</div>
+                <div id="alerts-list"></div>
+              </div>
+
+              <!-- Clothing -->
+              <div class="iph-tip-card">
+                <div class="iph-tip-header" style="color:#f59e0b">🧥 Clothing Suggestions</div>
+                <div class="iph-tip-body" id="tip-clothing">—</div>
+              </div>
+
+              <!-- Driving -->
+              <div class="iph-tip-card">
+                <div class="iph-tip-header" style="color:#06b6d4">🚘 Driving Conditions</div>
+                <div class="iph-tip-body" id="tip-driving">—</div>
+              </div>
+
+              <!-- Health -->
+              <div class="iph-tip-card">
+                <div class="iph-tip-header" style="color:#10b981">🏥 Health Advisory</div>
+                <div class="iph-tip-body" id="tip-health">—</div>
+              </div>
+
+            </div><!-- /right -->
+          </div><!-- /grid -->
+        </div><!-- /weather-results -->
+
+        <!-- Placeholder when no search -->
+        <div id="no-results" class="glass" style="text-align:center;padding:4rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1rem">
+          <div style="font-size:4rem;animation:float-svg 3s ease-in-out infinite">🔍</div>
+          <div style="font-size:1.15rem;font-weight:700">No Active Weather Target</div>
+          <div style="color:var(--muted);max-width:400px;font-size:.88rem;line-height:1.5">Search a city above or use quick chips to trigger the multi-agent AI pipeline and generate a full weather activity report.</div>
+          <div style="color:var(--muted);font-size:.8rem">Tip: Press <kbd class="kbd">Ctrl + K</kbd> to open the command palette</div>
+        </div>
+      </section>
+
+      <!-- ── HISTORY SECTION ── -->
+      <section id="section-history" style="display:none">
+        <div class="section-header">
+          <div class="section-title">Search History</div>
+          <div class="section-sub">Your recent AI weather analysis sessions</div>
+        </div>
+        <div id="history-list"></div>
+      </section>
+
+      <!-- ── SAVED CITIES SECTION ── -->
+      <section id="section-saved" style="display:none">
+        <div class="section-header">
+          <div class="section-title">Pinned Cities</div>
+          <div class="section-sub">Your favorite locations for quick weather access</div>
+        </div>
+        <div class="cities-grid" id="saved-cities-grid"></div>
+      </section>
+
+      <!-- ── PROFILE SECTION ── -->
+      <section id="section-profile" style="display:none">
+        <div class="section-header">
+          <div class="section-title">User Profile</div>
+          <div class="section-sub">Manage your account and personal settings</div>
+        </div>
+        <div class="profile-grid">
+          <div class="glass" style="text-align:center;padding:2rem">
+            <div class="avatar-large" id="profile-avatar">E</div>
+            <div style="font-size:1.2rem;font-weight:800" id="profile-name">Eswar</div>
+            <div style="color:var(--muted);font-size:.85rem;margin-top:4px" id="profile-email">eswar@advisor.ai</div>
+            <div style="margin-top:.75rem"><span class="tag tag-green">✓ Verified</span></div>
+            <hr class="divider">
+            <div class="stat-row"><span>Days Active</span><span class="stat-val">29</span></div>
+            <div class="stat-row"><span>Total Searches</span><span class="stat-val" id="profile-searches">0</span></div>
+            <div class="stat-row"><span>Cities Pinned</span><span class="stat-val" id="profile-cities">0</span></div>
+            <div class="stat-row"><span>Account Type</span><span class="stat-val">Premium</span></div>
+          </div>
+          <div class="glass">
+            <div style="font-size:1rem;font-weight:700;margin-bottom:1.25rem">Update Profile</div>
+            <div class="form-group"><label class="form-label">Display Name</label><input class="form-input" type="text" id="pf-name" placeholder="Your name"/></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" id="pf-email" placeholder="your@email.com"/></div>
+            <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" type="password" placeholder="••••••••"/></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="New password (optional)"/></div>
+            <button class="btn btn-primary" onclick="showToast('✅ Profile updated successfully!','success')">Save Changes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SETTINGS SECTION ── -->
+      <section id="section-settings" style="display:none">
+        <div class="section-header">
+          <div class="section-title">Settings</div>
+          <div class="section-sub">Configure your AI advisor preferences</div>
+        </div>
+        <div class="settings-grid">
+          <div class="glass">
+            <div style="font-size:1rem;font-weight:700;margin-bottom:1.25rem">⚙️ Preferences</div>
+            <div class="toggle-row">
+              <div><div style="font-weight:600;font-size:.88rem">Auto-Refresh Weather</div><small style="color:var(--muted);font-size:.75rem">Update every 15 minutes</small></div>
+              <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div><div style="font-weight:600;font-size:.88rem">Push Notifications</div><small style="color:var(--muted);font-size:.75rem">Severe weather alerts</small></div>
+              <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div><div style="font-weight:600;font-size:.88rem">AI Confidence Display</div><small style="color:var(--muted);font-size:.75rem">Show reasoning scores</small></div>
+              <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="toggle-row">
+              <div><div style="font-weight:600;font-size:.88rem">Dark Mode</div><small style="color:var(--muted);font-size:.75rem">Currently active</small></div>
+              <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="form-group" style="margin-top:1.25rem">
+              <label class="form-label">Temperature Units</label>
+              <select class="unit-select" style="width:100%"><option>Metric (°C, km/h)</option><option>Imperial (°F, mph)</option></select>
+            </div>
+          </div>
+          <div class="glass">
+            <div style="font-size:1rem;font-weight:700;margin-bottom:1.25rem">🔑 API Configuration</div>
+            <div class="form-group">
+              <label class="form-label">OpenWeatherMap API Key</label>
+              <input class="form-input" type="password" placeholder="Paste your key here..."/>
+              <div style="font-size:.72rem;color:var(--muted);margin-top:.4rem">Get free key at openweathermap.org</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ollama Endpoint URL</label>
+              <input class="form-input" type="text" value="http://localhost:11434" placeholder="http://localhost:11434"/>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('✅ Settings saved!','success')">Save Settings</button>
+            <hr class="divider">
+            <div style="font-size:.78rem;color:var(--muted);line-height:1.6">
+              <strong style="color:var(--subtle)">About Architecture:</strong><br>
+              Multi-agent pipeline with 4 reasoning layers: Weather Fetcher → Intelligence Analyzer → Activity Planner → Response Generator. Powered by Llama 3.1 via Ollama.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content-area -->
+  </div><!-- /main-content -->
+</div><!-- /page-app -->
+
+<!-- ════════════════════════════════ FLOATING CHAT ════════════════════════════════ -->
+<button id="chat-fab" onclick="toggleChat()" title="AI Copilot">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-name"><div class="chat-status"></div>Llama 3.1 Copilot</div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-msg bot">Hello! I'm your AI Activity Copilot powered by Llama 3.1. Ask me anything about weather conditions, activity planning, or clothing recommendations! 🌤️</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input-field" type="text" placeholder="Ask about weather or activities..." onkeydown="if(event.key==='Enter')sendChat()"/>
+    <button class="chat-send" onclick="sendChat()">➔</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ COMMAND PALETTE ════════════════════════════════ -->
+<div id="cmd-backdrop" onclick="closeCmdPalette()">
+  <div id="cmd-box" onclick="event.stopPropagation()">
+    <input id="cmd-input" type="text" placeholder="Type a command or search city (↵ to confirm)..." oninput="filterCmds()" onkeydown="handleCmdKey(event)"/>
+    <div class="cmd-list" id="cmd-list">
+      <div class="cmd-row highlighted" data-action="dashboard">🏠 Go to Dashboard <div class="cmd-kbds"><span class="kbd2">Ctrl</span><span class="kbd2">D</span></div></div>
+      <div class="cmd-row" data-action="history">⏳ View Search History <div class="cmd-kbds"><span class="kbd2">Ctrl</span><span class="kbd2">H</span></div></div>
+      <div class="cmd-row" data-action="saved">📌 Saved Cities <div class="cmd-kbds"><span class="kbd2">Ctrl</span><span class="kbd2">S</span></div></div>
+      <div class="cmd-row" data-action="profile">👤 Profile <div class="cmd-kbds"><span class="kbd2">Ctrl</span><span class="kbd2">P</span></div></div>
+      <div class="cmd-row" data-action="settings">⚙️ Settings <div class="cmd-kbds"><span class="kbd2">Ctrl</span><span class="kbd2">,</span></div></div>
+      <div class="cmd-row" data-city="London">🔍 Quick Search: London</div>
+      <div class="cmd-row" data-city="Tokyo">🔍 Quick Search: Tokyo</div>
+      <div class="cmd-row" data-city="New York">🔍 Quick Search: New York</div>
+      <div class="cmd-row" data-city="Dubai">🔍 Quick Search: Dubai</div>
+      <div class="cmd-row" data-city="Paris">🔍 Quick Search: Paris</div>
+    </div>
+    <div class="cmd-footer"><span>↑↓ navigate · ↵ select · Esc close</span><span>Weather Advisor Core</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ NOTIFICATIONS ════════════════════════════════ -->
+<div id="notif-center">
+  <div class="notif-header">🔔 Notifications <span style="color:var(--muted);font-size:.75rem;cursor:pointer" onclick="toggleNotif()">✕</span></div>
+  <div class="notif-item"><div class="notif-type" style="color:var(--red)">⛈ Storm Warning</div><div class="notif-body">Severe thunderstorms forecast for coastal regions this evening.</div><div class="notif-time">2 mins ago</div></div>
+  <div class="notif-item"><div class="notif-type" style="color:var(--amber)">🔆 UV Alert</div><div class="notif-body">UV Index exceeds 8 for your saved city: Dubai. Use SPF 50+.</div><div class="notif-time">18 mins ago</div></div>
+  <div class="notif-item"><div class="notif-type" style="color:var(--indigo)">🤖 AI Insight</div><div class="notif-body">Optimal jogging window: 6 AM – 8 AM tomorrow based on temperature forecast.</div><div class="notif-time">1 hr ago</div></div>
+  <div class="notif-item"><div class="notif-type" style="color:var(--green)">✅ System</div><div class="notif-body">All agents operational. Pipeline uptime: 99.8%.</div><div class="notif-time">3 hrs ago</div></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- ════════════════════════════════ JAVASCRIPT ════════════════════════════════════ -->
+<script>
+// ═══════════ MOCK DATA ENGINE ═══════════
+const MOCK_DATA = {
+  "New York":   {c:"US",t:22,fl:23,hu:64,ws:14,pr:1010,vi:12,uv:6.2,cl:30,cond:"Sunny",desc:"Partly cloudy with warm sunshine",emoji:"⛅",cls:"sunny",sr:"06:18 AM",ss:"08:42 PM",aq:"Good",po:"Moderate"},
+  "London":     {c:"GB",t:15,fl:13,hu:82,ws:19,pr:998,vi:8,uv:2.1,cl:85,cond:"Rainy",desc:"Light rain showers throughout the day",emoji:"🌧️",cls:"rainy",sr:"04:52 AM",ss:"09:18 PM",aq:"Good",po:"High"},
+  "Tokyo":      {c:"JP",t:28,fl:31,hu:78,ws:11,pr:1005,vi:9,uv:7.8,cl:40,cond:"Cloudy",desc:"Humid overcast conditions with heat",emoji:"🌥️",cls:"cloudy",sr:"04:38 AM",ss:"07:02 PM",aq:"Moderate",po:"Low"},
+  "Mumbai":     {c:"IN",t:33,fl:38,hu:88,ws:22,pr:1003,vi:6,uv:9.5,cl:70,cond:"Stormy",desc:"Heavy monsoon thunderstorms",emoji:"⛈️",cls:"stormy",sr:"06:02 AM",ss:"07:18 PM",aq:"Poor",po:"Low"},
+  "Dubai":      {c:"AE",t:41,fl:45,hu:35,ws:18,pr:1012,vi:14,uv:11.0,cl:5,cond:"Sunny",desc:"Intense clear sunshine and extreme heat",emoji:"☀️",cls:"sunny",sr:"05:42 AM",ss:"07:06 PM",aq:"Fair",po:"Low"},
+  "Paris":      {c:"FR",t:17,fl:15,hu:74,ws:16,pr:1002,vi:10,uv:3.4,cl:75,cond:"Cloudy",desc:"Overcast skies with scattered cloud decks",emoji:"☁️",cls:"cloudy",sr:"05:54 AM",ss:"09:54 PM",aq:"Good",po:"Moderate"},
+  "Sydney":     {c:"AU",t:14,fl:12,hu:68,ws:24,pr:1018,vi:15,uv:2.8,cl:45,cond:"Windy",desc:"Gusty south-westerly winds and cool air",emoji:"💨",cls:"windy",sr:"07:12 AM",ss:"05:02 PM",aq:"Good",po:"Low"},
+  "Toronto":    {c:"CA",t:5,fl:1,hu:55,ws:28,pr:1022,vi:18,uv:1.5,cl:20,cond:"Snowy",desc:"Light snowfall with cold Arctic air mass",emoji:"🌨️",cls:"snowy",sr:"07:28 AM",ss:"08:02 PM",aq:"Good",po:"Low"},
+  "Berlin":     {c:"DE",t:13,fl:11,hu:71,ws:15,pr:1008,vi:11,uv:3.1,cl:60,cond:"Cloudy",desc:"Mild temperatures with overcast skies",emoji:"🌥️",cls:"cloudy",sr:"04:59 AM",ss:"09:28 PM",aq:"Good",po:"Moderate"},
+  "Cairo":      {c:"EG",t:38,fl:42,hu:22,ws:12,pr:1014,vi:16,uv:10.8,cl:0,cond:"Sunny",desc:"Scorching heat with completely clear skies",emoji:"☀️",cls:"sunny",sr:"05:18 AM",ss:"07:42 PM",aq:"Moderate",po:"Low"},
+};
+
+const ACTIVITIES = {
+  Sunny:  ["Plan a beach outing or poolside session.","Go for a morning jog or cycling trail.","Enjoy outdoor dining or rooftop events.","Stargaze in the evening for clear skies."],
+  Rainy:  ["Visit museums or indoor art galleries.","Enjoy a cozy coffee shop afternoon.","Watch new cinema releases.","Try indoor bouldering or swimming pools."],
+  Stormy: ["Work on indoor projects or online courses.","Bake or cook new recipes at home.","Organize your workspace or home.","Stream documentaries or read a book."],
+  Cloudy: ["Perfect light for outdoor photography.","Take an extended hike — no harsh sun!","Visit open garden centers or markets.","Walk your pets in neighborhood parks."],
+  Snowy:  ["Go skiing or snowboarding on slopes.","Build a snowman or enjoy ice skating.","Gather around a fireplace indoors.","Visit warm botanical greenhouses."],
+  Windy:  ["Fly kites in open meadows.","Try windsurfing or kiteboarding.","Visit local indoor markets.","Enjoy hot soups at local bistros."],
+};
+const CLOTHING = {
+  Sunny:"Lightweight linen / breathable fabrics. Wear UV-protective sunglasses and SPF 50+ sunscreen. Wide-brimmed hat recommended.",
+  Rainy:"Waterproof raincoat or windbreaker. Water-resistant rubber boots. Compact umbrella essential.",
+  Stormy:"Stay fully dry indoors. If venturing out: heavy-duty waterproof jacket, sealed rubber boots.",
+  Cloudy:"Light sweater or denim jacket with comfortable sneakers. A packable raincoat is wise.",
+  Snowy:"Thermal base layers, insulated winter parka, gloves, scarf, and beanie. Waterproof snow boots.",
+  Windy:"Wind-cheater jacket and snug-fitting hat. Sunglasses to shield eyes from airborne debris.",
+};
+const DRIVING = {
+  Sunny:"Excellent dry road conditions. Watch for sun-glare near sunset hours.",
+  Rainy:"Wet pavement — maintain double following distance. Slow down near standing water.",
+  Stormy:"Extremely hazardous. Hydroplaning risk is severe. Avoid driving unless absolutely necessary.",
+  Cloudy:"Normal driving conditions. Slightly reduced visibility in heavy overcast — use low beams.",
+  Snowy:"Black ice risk on overpasses. Drive in lower gear, avoid sudden braking or acceleration.",
+  Windy:"Crosswind risk on bridges and elevated roads. Grip the steering wheel firmly.",
+};
+const HEALTH = {
+  Sunny:"Stay hydrated — drink 3L+ of water. Seek shade between 11AM–3PM to avoid heat exhaustion.",
+  Rainy:"Keep warm and dry. Dampness can trigger joint pain and mild colds. Hot tea recommended.",
+  Stormy:"Unplug electronics during lightning. Keep charged power banks and flashlights on standby.",
+  Cloudy:"Ideal for outdoor cardio — low heat exhaustion risk. Great day for sustained exercise.",
+  Snowy:"Apply moisturizer to prevent windburn. Watch for frostbite signs on fingers and ears.",
+  Windy:"High winds may trigger asthma or dry eyes. Carry eye drops and any respiratory medication.",
+};
+const SCORES = {
+  Sunny:  {outdoor:92,picnic:88,jogging:85,cycling:82,beach:94,hiking:80,risk:"Low",confidence:96},
+  Rainy:  {outdoor:38,picnic:12,jogging:25,cycling:18,beach:8,hiking:22,risk:"Moderate",confidence:91},
+  Stormy: {outdoor:12,picnic:5,jogging:8,cycling:5,beach:2,hiking:5,risk:"Critical",confidence:98},
+  Cloudy: {outdoor:72,picnic:65,jogging:78,cycling:70,beach:42,hiking:80,risk:"Low",confidence:89},
+  Snowy:  {outdoor:28,picnic:10,jogging:15,cycling:8,beach:3,hiking:25,risk:"High",confidence:94},
+  Windy:  {outdoor:55,picnic:48,jogging:60,cycling:42,beach:35,hiking:62,risk:"Moderate",confidence:88},
+};
+const ALERTS = {
+  Sunny:  [{t:"Perfect Conditions",m:"No active weather warnings. Enjoy your day to the fullest!",cls:"alert-green"}],
+  Rainy:  [{t:"Rain Warning ☔",m:"Active rain showers may cause pooling on roads. Carry protective gear.",cls:"alert-yellow"}],
+  Stormy: [{t:"Storm Warning ⛈",m:"Severe thunderstorm warnings active. High lightning risk. Stay indoors.",cls:"alert-red"},{t:"UV Alert",m:"Storm-related electrical activity — avoid tall trees and open fields.",cls:"alert-orange"}],
+  Cloudy: [{t:"Mild Overcast",m:"No severe warnings. Light jacket advisable in the evening.",cls:"alert-green"}],
+  Snowy:  [{t:"Snow & Ice Warning ❄️",m:"Sub-zero temperatures and slippery sidewalks. Drive carefully.",cls:"alert-orange"},{t:"Frostbite Risk",m:"Exposure over 20 minutes without insulated clothing may cause frostbite.",cls:"alert-orange"}],
+  Windy:  [{t:"Wind Advisory 💨",m:"Gusty winds up to 45 km/h. Outdoor events may be disrupted.",cls:"alert-yellow"}],
+};
+const SUMMARIES = {
+  Sunny:"An exceptional day for outdoor activity! Clear conditions and warm temperatures create a paradise for picnics, jogging, and beach outings. Highly favorable AI scores across all physical categories.",
+  Rainy:"Moderate caution advised. Rain showers suggest relocating outdoor plans indoors. We recommend museums, coffee shops, or indoor sports. Carry an umbrella if any outdoor movement is required.",
+  Stormy:"Adverse conditions currently active. It is strongly recommended to remain indoors and postpone all outdoor commitments. High risk level confirmed by all agent layers.",
+  Cloudy:"A pleasant, manageable day ahead. Overcast skies provide excellent conditions for photography and extended hikes without sun exposure concerns. Mild and comfortable.",
+  Snowy:"Winter wonderland conditions detected! Excellent for skiing, snowboarding, and snowman-building. Extreme caution on roads due to ice — ensure proper winter gear before venturing out.",
+  Windy:"Dynamic wind patterns make outdoor events challenging but exciting for kite-flying and windsurfing. Casual outdoor activities are feasible — secure loose items and wear wind-cheater layers.",
+};
+
+// ═══════════ APP STATE ═══════════
+let state = {
+  loggedIn: false, username: "Eswar", email: "eswar@advisor.ai",
+  history: [], savedCities: [], searchCount: 0, tempChartInst: null, fcChartInst: null
+};
+
+// ═══════════ PARTICLES ═══════════
+(function initParticles(){
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+  const particles = Array.from({length:55},()=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+    r:Math.random()*1.8+0.3,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    o:Math.random()*.4+.1
+  }));
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(160,165,255,${p.o})`;ctx.fill();
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width)p.vx*=-1;
+      if(p.y<0||p.y>canvas.height)p.vy*=-1;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════ PAGE SYSTEM ═══════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg = document.getElementById(id);
+  if(pg) pg.classList.add('active');
+}
+
+// ═══════════ AUTH ═══════════
+function doLogin(){
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if(!u||!p){showToast('⚠ Please fill in all fields','info');return;}
+  showToast('🔐 Authenticating JWT session...','info');
+  setTimeout(()=>{
+    state.loggedIn=true; state.username=u;
+    document.getElementById('user-avatar').textContent=u[0].toUpperCase();
+    document.getElementById('profile-avatar').textContent=u[0].toUpperCase();
+    document.getElementById('topbar-greeting').textContent='Good '+getGreeting()+', '+u+' 👋';
+    document.getElementById('topbar-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    document.getElementById('pf-name').value=u;
+    document.getElementById('pf-email').value=state.email;
+    document.getElementById('profile-name').textContent=u;
+    document.getElementById('profile-email').textContent=state.email;
+    seedHistory();
+    seedSavedCities();
+    showToast('✅ Authenticated! Welcome back, '+u,'success');
+    showPage('page-app');
+    showSection('dashboard');
+  },1000);
+}
+
+function doRegister(){
+  const u=document.getElementById('reg-user').value.trim();
+  const e=document.getElementById('reg-email').value.trim();
+  const p=document.getElementById('reg-pass').value;
+  const c=document.getElementById('reg-confirm').value;
+  if(!u||!e||!p||!c){showToast('⚠ Please fill all fields','info');return;}
+  if(p!==c){showToast('⚠ Passwords do not match','info');return;}
+  if(p.length<6){showToast('⚠ Password must be at least 6 characters','info');return;}
+  showToast('✅ Account created! Please log in.','success');
+  document.getElementById('login-user').value=u;
+  setTimeout(()=>showPage('page-login'),800);
+}
+
+function doForgot(){
+  const e=document.getElementById('forgot-email').value.trim();
+  if(!e){showToast('⚠ Please enter your email','info');return;}
+  document.getElementById('forgot-form').style.display='none';
+  document.getElementById('forgot-success').style.display='block';
+  showToast('📧 Reset instructions sent!','success');
+  setTimeout(()=>{
+    document.getElementById('forgot-form').style.display='block';
+    document.getElementById('forgot-success').style.display='none';
+    showPage('page-login');
+  },2500);
+}
+
+function doLogout(){
+  state.loggedIn=false;
+  showToast('👋 Logged out successfully','info');
+  setTimeout(()=>showPage('page-login'),400);
+}
+
+function getGreeting(){
+  const h=new Date().getHours();
+  return h<12?'Morning':h<17?'Afternoon':'Evening';
+}
+
+function updateStrength(val){
+  let s=0;
+  if(val.length>=8)s+=25;
+  if(/[A-Z]/.test(val))s+=25;
+  if(/[0-9]/.test(val))s+=25;
+  if(/[^A-Za-z0-9]/.test(val))s+=25;
+  const bar=document.getElementById('strength-bar');
+  const lbl=document.getElementById('strength-label');
+  bar.style.width=s+'%';
+  if(s<=25){bar.style.background='#ef4444';lbl.textContent='Weak — add numbers and symbols';}
+  else if(s<=50){bar.style.background='#f59e0b';lbl.textContent='Fair — try adding uppercase and special characters';}
+  else if(s<=75){bar.style.background='#06b6d4';lbl.textContent='Good — almost there!';}
+  else{bar.style.background='#10b981';lbl.textContent='Strong — excellent password!';}
+}
+
+// ═══════════ SECTION NAVIGATION ═══════════
+function showSection(id){
+  document.querySelectorAll('[id^="section-"]').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('section-'+id);
+  if(el)el.style.display='block';
+  const nav=document.getElementById('nav-'+id);
+  if(nav)nav.classList.add('active');
+  if(id==='history')renderHistory();
+  if(id==='saved')renderSavedCities();
+  if(id==='profile'){
+    document.getElementById('profile-searches').textContent=state.searchCount;
+    document.getElementById('profile-cities').textContent=state.savedCities.length;
+  }
+}
+
+// ═══════════ SEARCH + PIPELINE ═══════════
+function quickSearch(city){
+  document.getElementById('city-input').value=city;
+  runSearch();
+}
+
+function runSearch(){
+  const input=document.getElementById('city-input').value.trim();
+  if(!input){showToast('⚠ Please enter a city name','info');return;}
+  const unitSel=document.getElementById('unit-select').value;
+  
+  // Find matching city data (case-insensitive, partial)
+  let cityKey=Object.keys(MOCK_DATA).find(k=>k.toLowerCase()===input.toLowerCase());
+  if(!cityKey) cityKey=Object.keys(MOCK_DATA).find(k=>k.toLowerCase().includes(input.toLowerCase()));
+  const data=cityKey?MOCK_DATA[cityKey]:generateGenericCity(input);
+  
+  // Show pipeline
+  document.getElementById('no-results').style.display='none';
+  document.getElementById('weather-results').style.display='none';
+  const pw=document.getElementById('pipeline-wrap');
+  pw.style.display='block';
+  
+  // Reset pipeline
+  [1,2,3,4].forEach(i=>{
+    document.getElementById('step-circle-'+i).className='step-circle';
+    document.getElementById('step-label-'+i).className='step-label';
+  });
+  document.getElementById('pipeline-progress').style.width='0%';
+
+  const delays=[0,900,1800,2700];
+  const completions=[600,1500,2400,3300];
+  const progWidths=['30%','60%','85%','100%'];
+
+  delays.forEach((d,i)=>{
+    setTimeout(()=>{
+      if(i>0) finishStep(i);
+      activateStep(i+1);
+      document.getElementById('pipeline-progress').style.width=progWidths[i];
+    },d);
+  });
+
+  setTimeout(()=>{
+    finishStep(4);
+    setTimeout(()=>{
+      pw.style.display='none';
+      renderResults(data, cityKey||input, unitSel);
+      addToHistory(cityKey||input,data,unitSel);
+      state.searchCount++;
+      showToast('✅ AI synthesis complete for '+( cityKey||input),'success');
+    },400);
+  },3600);
+}
+
+function activateStep(n){
+  const c=document.getElementById('step-circle-'+n);
+  const l=document.getElementById('step-label-'+n);
+  if(c)c.className='step-circle active';
+  if(l)l.className='step-label active';
+}
+function finishStep(n){
+  const c=document.getElementById('step-circle-'+n);
+  const l=document.getElementById('step-label-'+n);
+  if(c){c.className='step-circle done';c.textContent='✓';}
+  if(l)l.className='step-label done';
+}
+
+function generateGenericCity(name){
+  const conds=['Sunny','Cloudy','Rainy','Windy'];
+  const emojis=['☀️','🌥️','🌧️','💨'];
+  const clss=['sunny','cloudy','rainy','windy'];
+  const ri=Math.floor(Math.random()*4);
+  return {
+    c:'US',t:20+Math.floor(Math.random()*15),fl:22,hu:60,ws:12,pr:1012,vi:10,uv:5,cl:40,
+    cond:conds[ri],desc:'Moderate conditions with '+conds[ri].toLowerCase()+' skies',
+    emoji:emojis[ri],cls:clss[ri],sr:'06:20 AM',ss:'08:30 PM',aq:'Good',po:'Low'
+  };
+}
+
+// ═══════════ RENDER RESULTS ═══════════
+function renderResults(d,city,unit){
+  const isF=(unit==='imperial');
+  const temp=isF?Math.round(d.t*9/5+32):d.t;
+  const feels=isF?Math.round(d.fl*9/5+32):d.fl;
+  const ws=isF?Math.round(d.ws*0.621):d.ws;
+  const unitLbl=isF?'F':'C';
+  const wsLbl=isF?'mph':'km/h';
+
+  document.getElementById('hero-card').className='glass weather-hero-card '+d.cls;
+  document.getElementById('hero-cond').textContent=d.cond;
+  document.getElementById('hero-city').textContent=city+', '+d.c;
+  document.getElementById('hero-temp').textContent=temp;
+  document.getElementById('unit-label').textContent=unitLbl;
+  document.getElementById('hero-feels').textContent=feels;
+  document.getElementById('hero-humidity').textContent=d.hu;
+  document.getElementById('hero-desc').textContent=d.desc;
+  document.getElementById('weather-emoji').textContent=d.emoji;
+  document.getElementById('m-wind').textContent=ws+' '+wsLbl;
+  document.getElementById('m-uv').textContent=d.uv;
+  document.getElementById('m-vis').textContent=d.vi+' km';
+  document.getElementById('m-pres').textContent=d.pr+' hPa';
+  document.getElementById('m-rise').textContent=d.sr;
+  document.getElementById('m-set').textContent=d.ss;
+  document.getElementById('m-pollen').textContent=d.po;
+  document.getElementById('m-aqi').textContent=d.aq;
+
+  // AI Panel
+  const sc=SCORES[d.cond]||SCORES.Cloudy;
+  document.getElementById('ai-summary').textContent=SUMMARIES[d.cond]||SUMMARIES.Cloudy;
+  document.getElementById('confidence-val').textContent=sc.confidence+'%';
+  document.getElementById('confidence-fill').style.width=sc.confidence+'%';
+  
+  const moodMap={Sunny:"Energetic & Uplifted",Rainy:"Cautious & Prepared",Stormy:"Introspective & Protected",Cloudy:"Relaxed & Balanced",Snowy:"Cozy & Adventurous",Windy:"Dynamic & Alert"};
+  const moodClsMap={Sunny:"tag-green",Rainy:"tag-blue",Stormy:"tag-red",Cloudy:"tag-green",Snowy:"tag-blue",Windy:"tag-amber"};
+  const moodEl=document.getElementById('mood-tag');
+  moodEl.textContent=moodMap[d.cond]||'Balanced';
+  moodEl.className='tag '+(moodClsMap[d.cond]||'tag-green');
+  
+  const umbMap={Sunny:"☂ Not Needed",Rainy:"☂ Highly Recommended",Stormy:"☂ Essential",Cloudy:"☂ Just In Case",Snowy:"❄ Snow Gear",Windy:"💨 Optional"};
+  document.getElementById('umbrella-tag').textContent=umbMap[d.cond]||"Not Needed";
+
+  // Activities
+  const acts=ACTIVITIES[d.cond]||ACTIVITIES.Cloudy;
+  document.getElementById('activities-list').innerHTML=acts.map(a=>`<div class="activity-item"><span class="activity-check">✓</span><span>${a}</span></div>`).join('');
+
+  // Score Bars
+  const scores=[
+    {l:"Outdoor Rating",v:sc.outdoor,c:"#a855f7"},
+    {l:"Picnic Suitability",v:sc.picnic,c:"#3b82f6"},
+    {l:"Jogging Index",v:sc.jogging,c:"#10b981"},
+    {l:"Cycling Score",v:sc.cycling,c:"#f59e0b"},
+    {l:"Beach Score",v:sc.beach,c:"#ec4899"},
+    {l:"Hiking Score",v:sc.hiking,c:"#06b6d4"},
+  ];
+  document.getElementById('score-bars').innerHTML=scores.map(s=>`
+    <div class="score-bar-wrap">
+      <div class="score-bar-header"><span>${s.l}</span><span style="color:${s.c}">${s.v}%</span></div>
+      <div class="score-bar-track"><div class="score-bar-fill" style="width:0%;background:${s.c}" data-target="${s.v}"></div></div>
+    </div>`).join('');
+  setTimeout(()=>document.querySelectorAll('.score-bar-fill').forEach(el=>{el.style.width=el.dataset.target+'%'}),100);
+
+  // Risk Badge
+  const riskCls={Low:'tag-green',Moderate:'tag-amber',High:'tag-red',Critical:'tag-red'};
+  const riskEmoji={Low:'🟢',Moderate:'🟡',High:'🟠',Critical:'🔴'};
+  document.getElementById('risk-badge').className='tag '+(riskCls[sc.risk]||'tag-green');
+  document.getElementById('risk-badge').textContent=(riskEmoji[sc.risk]||'🟢')+' '+sc.risk+' Risk';
+
+  // Alerts
+  const alts=ALERTS[d.cond]||ALERTS.Cloudy;
+  document.getElementById('alerts-list').innerHTML=alts.map(a=>`
+    <div class="alert-card ${a.cls}">
+      <div style="font-size:1.2rem;flex-shrink:0">⚠</div>
+      <div><div class="alert-title">${a.t}</div><div class="alert-msg">${a.m}</div></div>
+    </div>`).join('');
+
+  // Tips
+  document.getElementById('tip-clothing').textContent=CLOTHING[d.cond]||CLOTHING.Cloudy;
+  document.getElementById('tip-driving').textContent=DRIVING[d.cond]||DRIVING.Cloudy;
+  document.getElementById('tip-health').textContent=HEALTH[d.cond]||HEALTH.Cloudy;
+
+  // Charts
+  renderTempChart(temp,d.cond,unitLbl);
+  renderForecastChart(temp,d.cond,unitLbl);
+
+  document.getElementById('weather-results').style.display='block';
+}
+
+// ═══════════ iPHONE-STYLE FORECAST RENDERERS ═══════════
+const COND_EMOJIS={Sunny:'☀️',Rainy:'🌧️',Stormy:'⛈️',Cloudy:'☁️',Snowy:'🌨️',Windy:'💨'};
+const PRECIP_PCT={Sunny:5,Rainy:80,Stormy:95,Cloudy:30,Snowy:70,Windy:20};
+
+function renderTempChart(baseTemp,cond,unit){
+  const scroll=document.getElementById('hourly-scroll');
+  const now=new Date();
+  const baseEmoji=COND_EMOJIS[cond]||'🌤️';
+  const condCycle=[cond,cond,'Cloudy',cond,cond,'Sunny','Sunny','Cloudy',cond,cond,'Cloudy','Cloudy'];
+  const hours=Array.from({length:12},(_,i)=>{
+    const h=new Date(now.getTime()+i*3600000);
+    const lbl=i===0?'Now':h.toLocaleTimeString('en-US',{hour:'numeric',hour12:true});
+    const t=Math.round(baseTemp+2.5*Math.sin(i/11*Math.PI)+(Math.random()*1.5-0.75));
+    return {lbl,t,emoji:COND_EMOJIS[condCycle[i]]||baseEmoji};
+  });
+  scroll.innerHTML=hours.map((h,i)=>`
+    <div class="iph-hour${i===0?' iph-hour-now':''}">
+      <div class="iph-hour-time">${h.lbl}</div>
+      <div class="iph-hour-icon">${h.emoji}</div>
+      <div class="iph-hour-temp">${h.t}°</div>
+    </div>`).join('');
+}
+
+function renderForecastChart(baseTemp,cond,unit){
+  const list=document.getElementById('daily-list');
+  const now=new Date();
+  const condCycle=[cond,'Cloudy',cond,'Rainy',cond,'Sunny','Cloudy'];
+  const rows=Array.from({length:7},(_,i)=>{
+    const day=i===0?'Today':new Date(now.getTime()+i*86400000).toLocaleDateString('en-US',{weekday:'short'});
+    const maxT=Math.round(baseTemp+Math.random()*7-1);
+    const minT=Math.round(baseTemp-Math.random()*5-2);
+    const pct=PRECIP_PCT[condCycle[i]]||20;
+    const span=Math.max(1,maxT-minT);
+    const totalRange=14;
+    const barLeft=Math.round(Math.max(0,(minT-(baseTemp-7))/totalRange*100));
+    const barW=Math.round(Math.min(90,span/totalRange*100));
+    return {day,maxT,minT,pct,emoji:COND_EMOJIS[condCycle[i]]||'🌤️',barLeft,barW};
+  });
+  list.innerHTML=rows.map((r,i)=>`
+    <div class="iph-day-row${i<rows.length-1?' iph-day-border':''}">
+      <div class="iph-day-name">${r.day}</div>
+      <div class="iph-day-icon-wrap">
+        <span class="iph-day-icon">${r.emoji}</span>
+        <span class="iph-day-precip">${r.pct}%</span>
+      </div>
+      <div class="iph-day-min">${r.minT}°</div>
+      <div class="iph-day-bar-wrap">
+        <div class="iph-day-bar-fill" style="margin-left:${r.barLeft}%;width:${r.barW}%"></div>
+      </div>
+      <div class="iph-day-max">${r.maxT}°</div>
+    </div>`).join('');
+}
+
+
+// ═══════════ HISTORY ═══════════
+function seedHistory(){
+  state.history=[
+    {city:'Miami',c:'US',t:31,cond:'Sunny',emoji:'☀️',time:'2026-06-29 14:00',summary:'Miami is hot and sunny at 31°C. Superb beach conditions. Stay hydrated.',unit:'metric'},
+    {city:'London',c:'GB',t:16,cond:'Rainy',emoji:'🌧️',time:'2026-06-29 11:30',summary:'Rain showers in London. Outdoor sports discouraged. Carry an umbrella.',unit:'metric'},
+    {city:'Tokyo',c:'JP',t:28,cond:'Cloudy',emoji:'🌥️',time:'2026-06-28 09:15',summary:'Overcast humid conditions in Tokyo. Good for photography and hiking.',unit:'metric'},
+  ];
+}
+
+function addToHistory(city,data,unit){
+  state.history.unshift({city,c:data.c,t:unit==='imperial'?Math.round(data.t*9/5+32):data.t,cond:data.cond,emoji:data.emoji,
+    time:new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}),
+    summary:SUMMARIES[data.cond]||SUMMARIES.Cloudy,unit});
+  if(state.history.length>10)state.history.pop();
+}
+
+function renderHistory(){
+  const container=document.getElementById('history-list');
+  if(!state.history.length){container.innerHTML='<div class="glass" style="text-align:center;padding:3rem;color:var(--muted)">No search history yet. Run your first weather query!</div>';return;}
+  container.innerHTML=state.history.map((h,i)=>`
+    <div class="history-item">
+      <div><div class="history-city">${h.emoji} ${h.city}, ${h.c}</div><div class="history-time">${h.time}</div></div>
+      <div><div class="history-temp">${h.t}°${h.unit==='imperial'?'F':'C'}</div><div class="history-cond">${h.cond}</div></div>
+      <div class="history-summary">${h.summary.substring(0,120)}...</div>
+      <div style="display:flex;flex-direction:column;gap:.4rem">
+        <button class="btn-sm btn-sm-primary" onclick="quickSearch('${h.city}')">🔄 Re-run</button>
+        <button class="btn-sm btn-sm-danger" onclick="deleteHistory(${i})">🗑 Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+function deleteHistory(i){
+  state.history.splice(i,1);
+  renderHistory();
+  showToast('History entry removed','info');
+}
+
+// ═══════════ SAVED CITIES ═══════════
+function seedSavedCities(){
+  state.savedCities=[
+    {city:'San Francisco',c:'US',cond:'Sunny',t:18,emoji:'☀️'},
+    {city:'London',c:'GB',cond:'Rainy',t:15,emoji:'🌧️'},
+    {city:'Tokyo',c:'JP',cond:'Cloudy',t:28,emoji:'🌥️'},
+  ];
+}
+
+function pinCity(){
+  const city=document.getElementById('hero-city').textContent.split(',')[0].trim();
+  if(state.savedCities.find(s=>s.city===city)){showToast('ℹ '+city+' is already pinned','info');return;}
+  const emoji=document.getElementById('weather-emoji').textContent;
+  const temp=document.getElementById('hero-temp').textContent;
+  const cond=document.getElementById('hero-cond').textContent;
+  state.savedCities.push({city,c:'',cond,t:parseInt(temp),emoji});
+  document.getElementById('profile-cities').textContent=state.savedCities.length;
+  showToast('📌 '+city+' pinned to saved cities!','success');
+}
+
+function renderSavedCities(){
+  const grid=document.getElementById('saved-cities-grid');
+  if(!state.savedCities.length){grid.innerHTML='<div class="glass" style="text-align:center;padding:3rem;color:var(--muted);grid-column:1/-1">No cities pinned yet. Search a city and click Pin!</div>';return;}
+  grid.innerHTML=state.savedCities.map((c,i)=>`
+    <div class="city-card">
+      <div class="city-label">📌 PINNED CITY ${c.c?'• '+c.c:''}</div>
+      <div class="city-name-lg">${c.emoji} ${c.city}</div>
+      <div class="city-meta">${c.cond} conditions</div>
+      <div class="city-temp">${c.t}°</div>
+      <div class="city-actions">
+        <button class="btn-sm btn-sm-primary" onclick="quickSearch('${c.city}')">🔍 View</button>
+        <button class="btn-sm btn-sm-danger" onclick="removeCity(${i})">🗑 Remove</button>
+      </div>
+    </div>`).join('');
+}
+
+function removeCity(i){
+  state.savedCities.splice(i,1);
+  renderSavedCities();
+  showToast('City removed from saved list','info');
+}
+
+// ═══════════ CHAT ═══════════
+function toggleChat(){
+  const p=document.getElementById('chat-panel');
+  p.style.display=(p.style.display==='flex')?'none':'flex';
+  if(p.style.display==='flex')document.getElementById('chat-input-field').focus();
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-input-field');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  appendChat(txt,'user');
+  inp.value='';
+  const lower=txt.toLowerCase();
+  let reply='Based on current AI analysis, ';
+  if(lower.includes('rain')||lower.includes('umbrella'))reply+='I recommend carrying an umbrella — rain probability is elevated in many regions. The outdoor score drops significantly during precipitation events.';
+  else if(lower.includes('sunny')||lower.includes('hot'))reply+='sunny conditions are ideal for most outdoor activities! Remember UV protection — apply SPF 50+ sunscreen and stay hydrated throughout the day.';
+  else if(lower.includes('jog')||lower.includes('run')||lower.includes('exercise'))reply+='the best jogging windows are early morning (6–9 AM) or evening (6–8 PM) to avoid peak UV hours. Wind speed under 20 km/h is ideal for distance runs.';
+  else if(lower.includes('hello')||lower.includes('hi'))reply='Hello there! 👋 I\'m your AI weather copilot. Ask me about activity planning, clothing recommendations, or driving conditions!';
+  else if(lower.includes('snow'))reply+='snow conditions require proper winter gear — thermal layers, waterproof boots, and visibility precautions when driving. Great for skiing and winter sports though!';
+  else if(lower.includes('beach'))reply+='beach conditions depend on temperature, UV index, and wind speed. A score above 80 indicates ideal beach weather with low wave activity.';
+  else reply+='all agent layers show stable processing. Activity scores, clothing recommendations, and safety alerts are ready on your dashboard after a city search.';
+  setTimeout(()=>appendChat(reply,'bot'),800);
+}
+
+function appendChat(text,role){
+  const msgs=document.getElementById('chat-messages');
+  const div=document.createElement('div');
+  div.className='chat-msg '+role;
+  div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ═══════════ COMMAND PALETTE ═══════════
+let cmdHighlight=0;
+function openCmdPalette(){
+  document.getElementById('cmd-backdrop').style.display='flex';
+  document.getElementById('cmd-input').focus();
+  cmdHighlight=0;
+  updateCmdHighlight();
+}
+function closeCmdPalette(){
+  document.getElementById('cmd-backdrop').style.display='none';
+  document.getElementById('cmd-input').value='';
+  filterCmds();
+}
+function filterCmds(){
+  const val=document.getElementById('cmd-input').value.toLowerCase();
+  document.querySelectorAll('.cmd-row').forEach(r=>{
+    r.style.display=r.textContent.toLowerCase().includes(val)?'flex':'none';
+  });
+  cmdHighlight=0;updateCmdHighlight();
+}
+function updateCmdHighlight(){
+  const rows=[...document.querySelectorAll('.cmd-row')].filter(r=>r.style.display!=='none');
+  rows.forEach((r,i)=>r.classList.toggle('highlighted',i===cmdHighlight));
+}
+function handleCmdKey(e){
+  const rows=[...document.querySelectorAll('.cmd-row')].filter(r=>r.style.display!=='none');
+  if(e.key==='ArrowDown'){e.preventDefault();cmdHighlight=Math.min(cmdHighlight+1,rows.length-1);updateCmdHighlight();}
+  else if(e.key==='ArrowUp'){e.preventDefault();cmdHighlight=Math.max(cmdHighlight-1,0);updateCmdHighlight();}
+  else if(e.key==='Enter'){if(rows[cmdHighlight])execCmd(rows[cmdHighlight]);closeCmdPalette();}
+  else if(e.key==='Escape'){closeCmdPalette();}
+}
+document.querySelectorAll('.cmd-row').forEach(r=>{
+  r.addEventListener('click',()=>{execCmd(r);closeCmdPalette();});
+});
+function execCmd(row){
+  if(row.dataset.action){
+    if(state.loggedIn)showSection(row.dataset.action);
+    else showToast('Please log in first','info');
+  } else if(row.dataset.city){
+    if(state.loggedIn){showSection('dashboard');quickSearch(row.dataset.city);}
+    else showToast('Please log in first','info');
+  }
+}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();openCmdPalette();}
+  if(e.key==='Escape'&&document.getElementById('cmd-backdrop').style.display==='flex')closeCmdPalette();
+});
+
+// ═══════════ NOTIFICATIONS ═══════════
+function toggleNotif(){
+  const n=document.getElementById('notif-center');
+  n.style.display=(n.style.display==='block')?'none':'block';
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.notif-btn')&&!e.target.closest('#notif-center'))
+    document.getElementById('notif-center').style.display='none';
+});
+
+// ═══════════ TOAST ═══════════
+function showToast(msg,type='info'){
+  const tc=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast '+(type==='success'?'success':'info');
+  t.textContent=msg;
+  tc.appendChild(t);
+  setTimeout(()=>t.remove(),2800);
+}
+
+// ═══════════ CLOCK ═══════════
+function updateClock(){
+  const now=new Date();
+  const d=document.getElementById('topbar-date');
+  if(d&&state.loggedIn){
+    d.textContent=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' · '+now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  }
+}
+setInterval(updateClock,10000);
+updateClock();
+</script>
+</body>
+</html>
